@@ -5,6 +5,29 @@ import utilStyles from '../styles/utils.module.css';
 import { getSortedPostsData } from '../lib/posts-json'; // your JSON-based data
 import Link from 'next/link';
 
+const aiChatbots = [
+  { name: 'ChatGPT (OpenAI)', url: 'https://chatgpt.com/' },
+  { name: 'Gemini (Google)', url: 'https://gemini.google.com/' },
+  { name: 'Claude (Anthropic)', url: 'https://claude.ai/' },
+  { name: 'Microsoft Copilot', url: 'https://copilot.microsoft.com/' },
+  { name: 'Perplexity', url: 'https://www.perplexity.ai/' },
+  { name: 'Meta AI (Llama)', url: 'https://www.meta.ai/' },
+  { name: 'Le Chat (Mistral)', url: 'https://chat.mistral.ai/' },
+  { name: 'Grok (xAI)', url: 'https://grok.com/' },
+  { name: 'DeepSeek', url: 'https://chat.deepseek.com/' },
+  { name: 'HuggingChat', url: 'https://huggingface.co/chat/' },
+  { name: 'Poe', url: 'https://poe.com/' },
+  { name: 'Character.AI', url: 'https://character.ai/' },
+  { name: 'Pi (Inflection)', url: 'https://pi.ai/' },
+  { name: 'You.com', url: 'https://you.com/' },
+  { name: 'Qwen Chat (Alibaba)', url: 'https://chat.qwen.ai/' },
+  { name: 'Kimi (Moonshot AI)', url: 'https://www.kimi.com/' },
+  { name: 'Phind', url: 'https://www.phind.com/' },
+  { name: 'Coral (Cohere)', url: 'https://coral.cohere.com/' },
+  { name: 'Reka', url: 'https://chat.reka.ai/' },
+  { name: 'ERNIE Bot (Baidu)', url: 'https://yiyan.baidu.com/' },
+];
+
 export default function Home({ allPostsData }) {
   return (
     <div style={{ backgroundColor: 'green', minHeight: '100vh', padding: '1rem' }}>
@@ -82,6 +105,25 @@ export default function Home({ allPostsData }) {
               s. pichai
             </a>
           </p>
+        </section>
+
+        {/* AI Chatbots Section */}
+        <section className={utilStyles.headingMd}>
+          <h2 className={utilStyles.headingLg}>AI Chatbots to Try</h2>
+          <ul className={utilStyles.list}>
+            {aiChatbots.map(({ name, url }) => (
+              <li className={utilStyles.listItem} key={url}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: 'x-large' }}
+                >
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       </Layout>
     </div>
